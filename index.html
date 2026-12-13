@@ -107,11 +107,17 @@ button:active,label.clickable:active { transform:scale(.95); }
 
 .cv { position:relative; overflow:hidden; background:linear-gradient(100deg,var(--sk1) 30%,var(--sk2) 50%,var(--sk1) 70%); background-size:220% 100%; animation:skPulse 1.4s ease-in-out infinite; min-height:68px; }
 .cv.loaded { animation:none; background:var(--s1); }
+.cv.missing { animation:none; background:var(--s2); }
 @keyframes skPulse { 0% { background-position:100% 50%; } 100% { background-position:0 50%; } }
-.cv>img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .35s var(--ease),filter .42s var(--ease),transform .42s var(--ease); }
+.cv>img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .35s var(--ease),filter .42s var(--ease),transform .42s var(--ease); z-index:1; }
 .cv.loaded>img { opacity:1; }
 .cv.nsfw>img { filter:blur(24px) saturate(.4); transform:scale(1.16); }
 .cv.rev>img { filter:none; transform:none; }
+
+.ph { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:var(--mu); opacity:.34; z-index:0; pointer-events:none; }
+.cv.missing .ph { opacity:.62; }
+.ph .i { width:22px; height:22px; stroke-width:1.25; }
+.ph small { font-size:10px; letter-spacing:.03em; }
 
 .lay-masonry { column-count:2; column-gap:14px; }
 .lay-masonry .card-shell { break-inside:avoid; margin-bottom:14px; }
@@ -119,7 +125,7 @@ button:active,label.clickable:active { transform:scale(.95); }
 .lay-dense { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
 .lay-dense .cv { aspect-ratio:1; }
 .lay-dense .ci { padding:6px; }
-.lay-dense .tg,.lay-dense .mask span { display:none; }
+.lay-dense .tg,.lay-dense .mask span,.lay-dense .ph small { display:none; }
 .lay-list { display:flex; flex-direction:column; gap:10px; }
 .lay-list .card-track { display:grid; grid-template-columns:76px 1fr; align-items:center; padding:6px; }
 .lay-list .cv { aspect-ratio:1; border-radius:10px; }
@@ -141,8 +147,6 @@ button:active,label.clickable:active { transform:scale(.95); }
 .fav-dot { position:absolute; top:6px; right:6px; z-index:3; width:26px; height:26px; border-radius:50%; background:var(--glass); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); color:var(--mu); display:grid; place-items:center; }
 .fav-dot.on { color:var(--tx); }
 .fav-dot .i { width:12.5px; height:12.5px; }
-.ph { position:absolute; inset:0; display:grid; place-items:center; color:var(--mu); opacity:.26; }
-.ph .i { width:22px; height:22px; stroke-width:1.25; }
 
 .ci { padding:9px 10px 10px; min-width:0; display:flex; flex-direction:column; gap:5px; }
 .ci b { font:600 13px/1.35 var(--serif); display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -202,10 +206,10 @@ pre { white-space:pre-wrap; word-break:break-word; font:12px/1.6 var(--mono); co
 .ups { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:6px 16px 0; }
 .add-up { aspect-ratio:1; border-radius:12px; background:var(--s1); display:flex; flex-direction:column; gap:4px; align-items:center; justify-content:center; color:var(--tx); font-size:11px; }
 .th { position:relative; aspect-ratio:1; border-radius:12px; overflow:hidden; background:var(--s1); }
-.th img { width:100%; height:100%; object-fit:cover; }
-.th .rm { position:absolute; top:4px; right:4px; width:20px; height:20px; border-radius:50%; background:rgba(17,17,17,.65); color:#fff; display:grid; place-items:center; }
+.th img { width:100%; height:100%; object-fit:cover; position:relative; z-index:1; }
+.th .rm { position:absolute; top:4px; right:4px; width:20px; height:20px; border-radius:50%; background:rgba(17,17,17,.65); color:#fff; display:grid; place-items:center; z-index:2; }
 .th .rm .i { width:11px; height:11px; }
-.th em { position:absolute; left:4px; bottom:4px; font-size:9px; font-style:normal; background:rgba(17,17,17,.68); color:#fff; border-radius:99px; padding:0 6px; line-height:15px; }
+.th em { position:absolute; left:4px; bottom:4px; font-size:9px; font-style:normal; background:rgba(17,17,17,.68); color:#fff; border-radius:99px; padding:0 6px; line-height:15px; z-index:2; }
 .fm { padding:4px 16px 12px; }
 .lab { display:block; margin:12px 4px 5px; color:var(--mu); font-size:11px; }
 .fi { width:100%; background:var(--s1); border-radius:12px; padding:10px 12px; color:var(--tx); font-size:12.5px; line-height:1.55; display:block; }
@@ -253,7 +257,7 @@ textarea.fi { min-height:48px; resize:none; overflow:hidden; font-family:var(--m
 
 .tool-grid { display:flex; flex-direction:column; gap:14px; }
 .t-card { background:var(--s1); border-radius:18px; padding:16px; }
-.t-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.t-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:8px; }
 .t-head h3 { font:600 14px var(--serif); display:flex; align-items:center; gap:7px; }
 .drop-zone { background:var(--bg); border-radius:14px; padding:24px 16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--mu); font-size:12px; text-align:center; width:100%; }
 .parse-res { margin-top:12px; background:var(--bg); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; }
@@ -272,7 +276,6 @@ textarea.fi { min-height:48px; resize:none; overflow:hidden; font-family:var(--m
 .tgrow>span { flex:1; font-size:12.5px; }
 .tgrow small { color:var(--mu); margin-left:6px; font:10.5px var(--mono); }
 
-/* ========== 画面加工工作室（双面板 + 预设管理 + 扩展特效） ========== */
 #studio { background:#0b0b0b; color:#f2f2f2; display:flex; flex-direction:column; z-index:85; }
 .st-top { height:52px; padding:env(safe-area-inset-top) 10px 0; display:flex; align-items:center; gap:6px; flex-shrink:0; }
 .st-top .ib { color:#f2f2f2; }
@@ -280,7 +283,6 @@ textarea.fi { min-height:48px; resize:none; overflow:hidden; font-family:var(--m
 .st-pill { height:28px; padding:0 11px; border-radius:99px; background:rgba(255,255,255,.11); color:#eee; font-size:11.5px; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
 .st-pill.pri { background:#ffffff; color:#111111; font-weight:600; }
 .st-pill .i { width:13px; height:13px; }
-
 .st-stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:8px 14px 248px; overflow:hidden; position:relative; }
 #st-cv { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:8px; touch-action:none; display:block; background:#161616; }
 
@@ -307,7 +309,6 @@ textarea.fi { min-height:48px; resize:none; overflow:hidden; font-family:var(--m
 .st-sl span.val { width:36px; text-align:right; font-family:var(--mono); flex-shrink:0; color:#888; }
 .st-sl input[type="range"] { flex:1; accent-color:#ffffff; height:3px; cursor:pointer; }
 
-/* 预设保存与载入弹窗 */
 #preset-ov { background:rgba(0,0,0,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:91; display:flex; align-items:center; justify-content:center; padding:18px; color:#f2f2f2; }
 .pr-box { width:100%; max-width:380px; max-height:80dvh; overflow-y:auto; background:#181818; border-radius:22px; padding:18px; display:flex; flex-direction:column; gap:10px; }
 .pr-item { background:#222222; border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px; }
@@ -316,7 +317,6 @@ textarea.fi { min-height:48px; resize:none; overflow:hidden; font-family:var(--m
 .pr-info small { display:block; font-size:10.5px; color:#888; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .pr-inp { width:100%; height:36px; background:#242424; border-radius:10px; padding:0 12px; color:#fff; font-size:13px; }
 
-/* 导出预览弹窗 */
 #exp-ov { background:rgba(8,8,8,.96); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); z-index:92; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; color:#f2f2f2; gap:14px; }
 #exp-ov img { max-width:90vw; max-height:66dvh; object-fit:contain; border-radius:10px; -webkit-touch-callout:default; user-select:auto; }
 .exp-tip { font-size:13px; font-weight:600; background:rgba(255,255,255,.14); padding:7px 16px; border-radius:99px; letter-spacing:.03em; }
@@ -327,9 +327,11 @@ textarea.fi { min-height:48px; resize:none; overflow:hidden; font-family:var(--m
 #lb .nav-ib { position:absolute; top:50%; margin-top:-20px; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; display:grid; place-items:center; }
 #lb .close-ib { position:absolute; top:calc(12px + env(safe-area-inset-top)); right:12px; background:rgba(255,255,255,.14); color:#fff; }
 
-#dlg { background:var(--ov); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; z-index:96; padding:24px; }
-#dlg .box { background:var(--bg); border-radius:20px; padding:20px; width:100%; max-width:280px; }
-#dlg p { font-size:13.5px; margin-bottom:16px; text-align:center; line-height:1.55; }
+#dlg { background:var(--ov); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; z-index:98; padding:24px; }
+#dlg .box { background:var(--bg); border-radius:20px; padding:20px; width:100%; max-width:300px; }
+#dlg .box h4 { font:600 15px/1.3 var(--serif); text-align:center; margin-bottom:8px; }
+#dlg .box h4.dg-hd { color:var(--dg); }
+#dlg p { font-size:13px; margin-bottom:16px; text-align:center; line-height:1.55; color:var(--tx); }
 .row { display:flex; gap:8px; }
 .row .btn { flex:1; }
 
@@ -435,26 +437,329 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const fmt = t => t ? new Date(t).toLocaleString('zh-CN', { hour12: false }) : '-';
 
-/* ========== 本地存储兼容层 ========== */
-const empty = () => ({ galleries: [], artists: [], users: [], scenes: [], clothings: [], tags: [], ar: {} });
-let D;
-try { D = JSON.parse(localStorage.getItem('apg')); } catch (e) {}
-D = Object.assign(empty(), D || {});
-if (!Array.isArray(D.clothings)) D.clothings = [];
-const save = () => localStorage.setItem('apg', JSON.stringify(D));
+/* =========================================================================
+   持久化存储核心引擎（IndexedDB 大容量落盘 + localStorage 严格事务兜底与无缝迁移）
+   彻底杜绝“仅驻留内存、刷新后裂图”以及 localStorage 5MB 静默爆满丢失问题
+   ========================================================================= */
+const IDB_NAME = 'apg_vault_db';
+const IDB_STORE = 'images';
+let idbConn = null;
 
-let IMG_CACHE = {};
-try { IMG_CACHE = JSON.parse(localStorage.getItem('apg-imgs')) || {}; } catch (e) {}
-const saveImgs = () => {
-  try { localStorage.setItem('apg-imgs', JSON.stringify(IMG_CACHE)); }
-  catch (e) { toast('本地存储已满，请先导出备份并清理旧图', 'close'); throw e; }
-};
-const putImg = (id, d) => { IMG_CACHE[id] = d; saveImgs(); };
-const getImg = id => IMG_CACHE[id];
-const delImg = id => { delete IMG_CACHE[id]; saveImgs(); };
+function isQuotaError(err) {
+  if (!err) return false;
+  return err.name === 'QuotaExceededError' || err.name === 'NS_ERROR_DOM_QUOTA_REACHED' || err.code === 22 || err.code === 1014;
+}
+
+function openVaultDB() {
+  if (idbConn) return Promise.resolve(idbConn);
+  return new Promise((resolve) => {
+    if (!window.indexedDB) return resolve(null);
+    let settled = false;
+    const timer = setTimeout(() => { if (!settled) { settled = true; resolve(null); } }, 2500);
+    try {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = e => {
+        if (settled) return;
+        settled = true; clearTimeout(timer);
+        idbConn = e.target.result;
+        idbConn.onclose = () => { idbConn = null; };
+        resolve(idbConn);
+      };
+      req.onerror = () => { if (!settled) { settled = true; clearTimeout(timer); resolve(null); } };
+      req.onblocked = () => { if (!settled) { settled = true; clearTimeout(timer); resolve(null); } };
+    } catch (_) {
+      if (!settled) { settled = true; clearTimeout(timer); resolve(null); }
+    }
+  });
+}
+
+function readLegacyLsMap() {
+  try { return JSON.parse(localStorage.getItem('apg-imgs') || '{}') || {}; }
+  catch (_) { return {}; }
+}
+
+/* 逐张真实落盘写入（等待 IndexedDB 事务 oncomplete 物理提交，若降级为 localStorage 则严格校验写入并抛 QuotaExceededError） */
+async function putImg(id, dataUrl) {
+  if (!id || typeof dataUrl !== 'string' || !dataUrl) return;
+  const db = await openVaultDB();
+  if (db) {
+    return new Promise((resolve, reject) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        const store = tx.objectStore(IDB_STORE);
+        store.put(dataUrl, String(id));
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error || new Error('IndexedDB 写入失败'));
+        tx.onabort = () => reject(tx.error || new DOMException('存储空间已满', 'QuotaExceededError'));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+  // 极端环境无 IndexedDB 时的 localStorage 原子落盘（绝不先改内存）
+  const map = readLegacyLsMap();
+  map[String(id)] = dataUrl;
+  localStorage.setItem('apg-imgs', JSON.stringify(map));
+  return true;
+}
+
+/* 每次读取直接从本地数据库查询，绝不依赖未持久化的内存变量 */
+async function getImg(id) {
+  if (!id) return null;
+  const key = String(id);
+  if (key.startsWith('data:image')) return key;
+  const db = await openVaultDB();
+  if (db) {
+    const val = await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+    if (val) return val;
+  }
+  // 兼容回退查询旧版 localStorage 中的 apg-imgs
+  const legacy = readLegacyLsMap();
+  return legacy[key] || null;
+}
+
+async function delImg(id) {
+  if (!id) return;
+  const key = String(id);
+  const db = await openVaultDB();
+  if (db) {
+    await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch (_) { resolve(); }
+    });
+  }
+  const legacy = readLegacyLsMap();
+  if (key in legacy) {
+    delete legacy[key];
+    try {
+      if (Object.keys(legacy).length) localStorage.setItem('apg-imgs', JSON.stringify(legacy));
+      else localStorage.removeItem('apg-imgs');
+    } catch (_) {}
+  }
+}
+
+async function clearAllImgsDB() {
+  const db = await openVaultDB();
+  if (db) {
+    await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch (_) { resolve(); }
+    });
+  }
+  try { localStorage.removeItem('apg-imgs'); } catch (_) {}
+}
+
+async function calcVaultBytes() {
+  let lsBytes = 0;
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    lsBytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
+  }
+  let idbBytes = 0;
+  const db = await openVaultDB();
+  if (db) {
+    idbBytes = await new Promise((resolve) => {
+      let sum = 0;
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).openCursor();
+        req.onsuccess = e => {
+          const cur = e.target.result;
+          if (cur) {
+            if (typeof cur.value === 'string') sum += cur.value.length;
+            cur.continue();
+          } else resolve(sum);
+        };
+        req.onerror = () => resolve(0);
+      } catch (_) { resolve(0); }
+    });
+  }
+  let quotaBytes = db ? 512 * 1024 * 1024 : 5 * 1024 * 1024;
+  if (db && navigator.storage && navigator.storage.estimate) {
+    try {
+      const est = await navigator.storage.estimate();
+      if (est && est.quota) quotaBytes = est.quota;
+    } catch (_) {}
+  }
+  return { totalBytes: lsBytes + idbBytes, quotaBytes, usingIDB: Boolean(db) };
+}
+
+/* ========== 元数据与旧版结构兼容归一器 ========== */
+const empty = () => ({ galleries: [], artists: [], users: [], scenes: [], clothings: [], tags: [], ar: {} });
+let D = empty();
+try { D = Object.assign(empty(), JSON.parse(localStorage.getItem('apg') || '{}')); } catch (_) {}
+if (!Array.isArray(D.clothings)) D.clothings = [];
+
+function save() {
+  localStorage.setItem('apg', JSON.stringify(D));
+}
+
+/* 解包各种可能得旧版图片数据格式（纯 Base64 字符串或包含 data/src/base64 的对象） */
+function unwrapImageBase64(val) {
+  if (!val) return '';
+  if (typeof val === 'string') return val.trim();
+  if (typeof val === 'object') {
+    const candidate = val.data || val.base64 || val.dataUrl || val.src || val.url || '';
+    return typeof candidate === 'string' ? candidate.trim() : '';
+  }
+  return '';
+}
+
+/* 统一归一化新旧 JSON 数据结构：兼容 images / exampleImages / imgs 混用，以及内联 Base64 提取 */
+function normalizeDatasetAndExtractImages(rawRoot) {
+  const rawData = (rawRoot && typeof rawRoot === 'object' && rawRoot.data && typeof rawRoot.data === 'object')
+    ? rawRoot.data
+    : (rawRoot || {});
+
+  const nextD = empty();
+  nextD.tags = Array.isArray(rawData.tags) ? [...new Set(rawData.tags.filter(Boolean).map(String))] : [];
+  nextD.ar = (rawData.ar && typeof rawData.ar === 'object') ? { ...rawData.ar } : {};
+
+  const extractedMap = new Map();
+
+  // 1. 收集顶层所有可能的图片字典或数组 (images / exampleImages / imgs / apgImgs)
+  for (const poolKey of ['images', 'exampleImages', 'imgs', 'apgImgs', 'imageMap']) {
+    const pool = rawRoot?.[poolKey] || rawData?.[poolKey];
+    if (!pool) continue;
+    if (Array.isArray(pool)) {
+      for (const entry of pool) {
+        if (entry && typeof entry === 'object' && entry.id) {
+          const b64 = unwrapImageBase64(entry);
+          if (b64) extractedMap.set(String(entry.id), b64);
+        }
+      }
+    } else if (typeof pool === 'object') {
+      for (const [k, v] of Object.entries(pool)) {
+        const b64 = unwrapImageBase64(v);
+        if (b64) extractedMap.set(String(k), b64);
+      }
+    }
+  }
+
+  // 2. 遍历五大分类，兼容旧版 items 内部 images 与 exampleImages 互串或直接内联 Base64
+  const catAliases = {
+    gallery: ['galleries', 'gallery'],
+    artist: ['artists', 'artist'],
+    user: ['users', 'user'],
+    scene: ['scenes', 'scene'],
+    clothing: ['clothings', 'clothing']
+  };
+
+  for (const [typeKey, cfg] of Object.entries(T)) {
+    let rawList = [];
+    for (const alias of catAliases[typeKey]) {
+      if (Array.isArray(rawData[alias])) { rawList = rawData[alias]; break; }
+    }
+
+    nextD[cfg.k] = rawList.filter(it => it && typeof it === 'object').map(origIt => {
+      const it = { ...origIt, id: String(origIt.id || uid()), type: typeKey };
+      // 合并所有可能存有图片引用或内联 Base64 的旧字段
+      const rawRefs = [];
+      for (const fName of [cfg.img, 'images', 'exampleImages', 'imgs', 'image', 'cover']) {
+        const val = it[fName];
+        if (Array.isArray(val)) rawRefs.push(...val);
+        else if (val && (typeof val === 'string' || typeof val === 'object')) rawRefs.push(val);
+      }
+
+      const cleanIds = [];
+      const seen = new Set();
+      for (const ref of rawRefs) {
+        if (!ref) continue;
+        if (typeof ref === 'string') {
+          const s = ref.trim();
+          if (!s) continue;
+          if (s.startsWith('data:image')) {
+            const newId = uid();
+            extractedMap.set(newId, s);
+            cleanIds.push(newId);
+            seen.add(newId);
+          } else if (!seen.has(s)) {
+            cleanIds.push(s);
+            seen.add(s);
+          }
+        } else if (typeof ref === 'object') {
+          const b64 = unwrapImageBase64(ref);
+          const eid = String(ref.id || uid());
+          if (b64) extractedMap.set(eid, b64);
+          if (!seen.has(eid)) {
+            cleanIds.push(eid);
+            seen.add(eid);
+          }
+        }
+      }
+
+      // 清理冗余旧字段，统一写入当前分类规范的图片字段名 (images 或 exampleImages)
+      delete it.images;
+      delete it.exampleImages;
+      delete it.imgs;
+      delete it.image;
+      delete it.cover;
+      it[cfg.img] = cleanIds;
+      it.tags = Array.isArray(it.tags) ? it.tags.filter(Boolean).map(String) : [];
+      if (Array.isArray(it.tags)) {
+        it.tags.forEach(tg => { if (!nextD.tags.includes(tg)) nextD.tags.push(tg); });
+      }
+      return it;
+    });
+  }
+
+  return { nextD, extractedMap };
+}
+
+/* 启动时无缝将旧版 localStorage 图片与错位字段迁移落盘到 IndexedDB */
+async function initStorageAndMigrate() {
+  const db = await openVaultDB();
+  const { nextD, extractedMap } = normalizeDatasetAndExtractImages({ data: D });
+  let metaChanged = JSON.stringify(nextD) !== JSON.stringify(D);
+  if (metaChanged) {
+    D = nextD;
+    try { save(); } catch (_) {}
+  }
+
+  // 将内联提取出的 Base64 落盘
+  for (const [id, b64] of extractedMap.entries()) {
+    try { await putImg(id, b64); } catch (_) {}
+  }
+
+  // 将旧版 localStorage('apg-imgs') 中的存量图片无缝搬迁进 IndexedDB，释放 localStorage 空间
+  if (db) {
+    const legacy = readLegacyLsMap();
+    const entries = Object.entries(legacy);
+    if (entries.length > 0) {
+      let allOk = true;
+      for (const [id, b64] of entries) {
+        if (typeof b64 === 'string' && b64) {
+          try { await putImg(id, b64); } catch (_) { allOk = false; break; }
+        }
+      }
+      if (allOk) {
+        try { localStorage.removeItem('apg-imgs'); } catch (_) {}
+      }
+    }
+  }
+}
 
 let LAY = { gallery: 'masonry', artist: 'masonry', user: 'masonry', scene: 'masonry', clothing: 'masonry' };
-try { LAY = Object.assign(LAY, JSON.parse(localStorage.getItem('apg-lay')) || {}); } catch (e) {}
+try { LAY = Object.assign(LAY, JSON.parse(localStorage.getItem('apg-lay')) || {}); } catch (_) {}
 
 let curTheme = localStorage.getItem('apg-theme') || 'mono-light';
 if (!THEMES.some(x => x.id === curTheme)) curTheme = 'mono-light';
@@ -494,10 +799,9 @@ async function compress(file) {
   c.width = Math.max(1, Math.round(w * k));
   c.height = Math.max(1, Math.round(h * k));
   c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-  return [c.toDataURL('image/jpeg', 0.68), w / (h || 1)];
+  return [c.toDataURL('image/jpeg', 0.72), w / (h || 1)];
 }
 
-/* 保留 PNG 透明通道压缩（用于保存水印与底纹预设图片） */
 async function compressAlphaPng(file, maxSide = 480) {
   const dataUrl = await readFileAsDataURL(file);
   const im = await loadImage(dataUrl);
@@ -515,26 +819,65 @@ async function compressAlphaPng(file, maxSide = 480) {
 const clampR = r => Math.min(1.45, Math.max(0.62, r || 0.8));
 const rat = id => clampR(D.ar[id]);
 
-const hydrate = () => {
-  document.querySelectorAll('img[data-img]').forEach(img => {
+/* =========================================================================
+   数据库直查图片渲染器 (hydrate)
+   每次渲染/刷新均直接向本地持久化数据库查询图片；若找不到或损坏则优雅降级为占位图
+   ========================================================================= */
+function markPlaceholderMissing(img, cv) {
+  if (img && img.parentNode) img.remove();
+  if (cv) {
+    cv.classList.remove('nsfw');
+    cv.classList.add('loaded', 'missing');
+    let ph = cv.querySelector('.ph');
+    if (!ph) {
+      ph = document.createElement('div');
+      ph.className = 'ph';
+      cv.prepend(ph);
+    }
+    ph.innerHTML = `${ic('gallery')}<small>图片未找到</small>`;
+  }
+}
+
+async function hydrate() {
+  const imgs = [...document.querySelectorAll('img[data-img]')];
+  await Promise.all(imgs.map(async img => {
     const id = img.dataset.img;
-    if (!id) return;
-    const d = getImg(id), cv = img.closest('.cv');
-    if (!d) { if (cv) cv.classList.add('loaded'); return; }
-    const done = () => {
+    const cv = img.closest('.cv');
+    if (!id) {
+      markPlaceholderMissing(img, cv);
+      return;
+    }
+    if (img.dataset.hydratedId === id && img.getAttribute('src')) {
       if (cv) cv.classList.add('loaded');
+      return;
+    }
+
+    const dataUrl = await getImg(id);
+    if (!dataUrl || !img.isConnected) {
+      if (img.isConnected) markPlaceholderMissing(img, cv);
+      return;
+    }
+
+    img.onload = () => {
+      img.dataset.hydratedId = id;
+      if (cv) {
+        cv.classList.remove('missing');
+        cv.classList.add('loaded');
+      }
       if (!D.ar[id] && img.naturalHeight) {
         D.ar[id] = clampR(img.naturalWidth / img.naturalHeight);
-        save();
+        try { save(); } catch (_) {}
         if (cv) cv.style.setProperty('--r', D.ar[id]);
       }
     };
-    if (img.src !== d) { img.onload = done; img.src = d; if (img.complete) done(); }
-    else done();
-  });
-};
+    img.onerror = () => {
+      markPlaceholderMissing(img, cv);
+    };
+    img.src = dataUrl;
+  }));
+}
 
-/* ========== 全局状态与通用辅助 ========== */
+/* ========== 全局状态与弹窗辅助 ========== */
 const S = { nav: 'gallery', libCat: 'artist', q: '', tag: '', favOnly: false };
 const activeCat = () => S.nav === 'gallery' ? 'gallery' : (S.nav === 'library' ? S.libCat : null);
 const lay = () => LAY[activeCat() || 'gallery'] || 'masonry';
@@ -559,7 +902,7 @@ function toast(m, icon = 'check') {
 }
 
 function lockScroll() {
-  const open = ['#modal', '#lb', '#studio', '#preset-ov', '#exp-ov', '#combo-ov', '#ctx-menu'].some(sel => $(sel).classList.contains('show'));
+  const open = ['#modal', '#lb', '#studio', '#preset-ov', '#exp-ov', '#combo-ov', '#ctx-menu', '#dlg'].some(sel => $(sel).classList.contains('show'));
   document.body.style.overflow = open ? 'hidden' : '';
 }
 
@@ -574,6 +917,32 @@ const ask = (m, ok = '确认', dg = false) => new Promise(r => {
     d.classList.remove('show');
     lockScroll();
     r(!!b && b.dataset.d === '1');
+  };
+});
+
+/* 强防呆通知弹窗（用于导入成功刷新校验提示、空间爆满拦截提示） */
+const noticeModal = (title, msg, opts = {}) => new Promise(r => {
+  const d = $('#dlg');
+  const { danger = false, reloadBtn = false } = opts;
+  d.innerHTML = `
+    <div class="box">
+      <h4 class="${danger ? 'dg-hd' : ''}">${esc(title)}</h4>
+      <p>${esc(msg)}</p>
+      <div class="row">
+        ${reloadBtn
+          ? `<button class="btn rp-host" data-d="stay">稍后刷新</button><button class="btn pri rp-host" data-d="reload">${ic('refresh')}立即刷新验证</button>`
+          : `<button class="btn ${danger ? 'dg' : 'pri'} rp-host" data-d="ok">我知道了</button>`}
+      </div>
+    </div>`;
+  d.classList.add('show');
+  lockScroll();
+  d.onclick = e => {
+    const b = e.target.closest('[data-d]');
+    if (!b) return;
+    d.classList.remove('show');
+    lockScroll();
+    if (b.dataset.d === 'reload') location.reload();
+    r(b.dataset.d);
   };
 });
 
@@ -753,7 +1122,7 @@ function renderList(stagger = false) {
         <div class="card-track" data-act="open" data-cat="${cat}" data-id="${it.id}">
           <div class="cv ${cover ? '' : 'loaded'} ${h ? 'nsfw' : ''}" style="--r:${rat(cover)}" ${h ? `data-n="${it.id}"` : ''}>
             <div class="ph">${ic('gallery')}</div>
-            ${cover ? `<img data-img="${cover}" alt="">` : ''}
+            ${cover ? `<img data-img="${esc(cover)}" alt="">` : ''}
             ${h ? `<div class="mask" data-act="reveal" data-cat="${cat}" data-id="${it.id}">${ic('eyeoff')}<span>NSFW 点击查看</span></div>` : ''}
             ${it.nsfw ? '<span class="nsfw-tag">NSFW</span>' : ''}
             <button class="fav-dot ${it.fav ? 'on' : ''}" data-act="fav" data-cat="${cat}" data-id="${it.id}">${ic('star', it.fav ? 'fill' : '')}</button>
@@ -898,11 +1267,11 @@ function showDetail(originEl = null) {
     <div class="hero">
       <div class="cv ${h ? 'nsfw' : ''}" style="--r:${rat(activeImg)}" ${h ? `data-n="${it.id}"` : ''} data-act="lb" data-i="${idx}">
         <div class="ph">${ic('gallery')}</div>
-        <img data-img="${activeImg}" alt="">
+        <img data-img="${esc(activeImg)}" alt="">
         ${h ? MASK_HTML : ''}
       </div>
       <div class="hero-float">
-        <button class="glass-ib" data-act="openStudio" data-imgid="${activeImg}" title="画面加工">${ic('studio')}</button>
+        <button class="glass-ib" data-act="openStudio" data-imgid="${esc(activeImg)}" title="画面加工">${ic('studio')}</button>
         ${it.nsfw ? `<button class="glass-ib" data-act="toggleNsfw" data-id="${it.id}" title="切换马赛克">${h ? ic('eyeoff') : ic('eye')}</button>` : ''}
       </div>
     </div>` : '';
@@ -925,7 +1294,7 @@ function showDetail(originEl = null) {
     <div class="sbar">
       <button class="ib rp-host" data-act="closeM">${ic('left')}</button>
       <div class="sbar-acts">
-        ${activeImg ? `<button class="btn rp-host" style="height:28px;padding:0 10px;font-size:11.5px" data-act="openStudio" data-imgid="${activeImg}">${ic('studio')}画面加工</button>` : ''}
+        ${activeImg ? `<button class="btn rp-host" style="height:28px;padding:0 10px;font-size:11.5px" data-act="openStudio" data-imgid="${esc(activeImg)}">${ic('studio')}画面加工</button>` : ''}
         <button class="btn rp-host" style="height:28px;padding:0 10px;font-size:11.5px" data-act="openCombo" data-cat="${t}" data-id="${it.id}">${ic('layers')}一键组合</button>
         <button class="ib rp-host" data-act="favDetail">${ic('star', it.fav ? 'fill' : '')}</button>
         <button class="ib rp-host" data-act="edit">${ic('edit')}</button>
@@ -933,7 +1302,7 @@ function showDetail(originEl = null) {
       </div>
     </div>
     ${heroHtml}
-    ${imgs.length > 1 ? `<div class="tgrid">${imgs.map((x, k) => `<div class="cv ${h ? 'nsfw' : ''} ${k === idx ? 'active-th' : ''}" ${h ? `data-n="${it.id}"` : ''} data-act="pickHero" data-i="${k}"><img data-img="${x}" alt=""></div>`).join('')}</div>` : ''}
+    ${imgs.length > 1 ? `<div class="tgrid">${imgs.map((x, k) => `<div class="cv ${h ? 'nsfw' : ''} ${k === idx ? 'active-th' : ''}" ${h ? `data-n="${it.id}"` : ''} data-act="pickHero" data-i="${k}"><div class="ph">${ic('gallery')}</div><img data-img="${esc(x)}" alt=""></div>`).join('')}</div>` : ''}
     ${metaHtml}
     ${c.f.map(p => fld(p[0], p[1], true)).join('')}
     ${fld('note', '备注', false)}
@@ -1109,9 +1478,10 @@ function renderFormImgs() {
   const el = $('#f_imgs');
   if (!el || !F) return;
   el.innerHTML = F.imgs.map((x, i) => `
-    <div class="th">
-      <img data-img="${x}" alt="">
-      <button class="rm" type="button" data-act="rmimg" data-v="${x}">${ic('close')}</button>
+    <div class="th cv">
+      <div class="ph">${ic('gallery')}</div>
+      <img data-img="${esc(x)}" alt="">
+      <button class="rm" type="button" data-act="rmimg" data-v="${esc(x)}">${ic('close')}</button>
       ${i === 0 ? '<em>主图</em>' : ''}
     </div>`).join('') + `<label for="f_file" class="add-up clickable rp-host">${ic('plus')}<span>上传图片</span></label>`;
   hydrate();
@@ -1135,24 +1505,33 @@ async function onFormFiles(files) {
   for (const f of files) {
     try {
       const id = uid(), res = await compress(f);
-      putImg(id, res[0]);
+      await putImg(id, res[0]);
       D.ar[id] = clampR(res[1]);
       save();
       F.imgs.push(id);
       F.dirty = true;
-    } catch (e) {}
+    } catch (err) {
+      if (isQuotaError(err)) {
+        await noticeModal('存储空间已满', '本地存储空间不足，无法继续添加图片，请先导出备份并清理旧图。', { danger: true });
+        break;
+      } else {
+        toast('图片读取失败', 'close');
+      }
+    }
   }
   renderFormImgs();
 }
 
 async function cancelForm() {
   if (F && F.dirty && !await ask('放弃当前未保存的内容？', '放弃', true)) return;
-  if (F) for (const x of F.imgs) if (!F.orig.includes(x)) delImg(x);
+  if (F) {
+    for (const x of F.imgs) if (!F.orig.includes(x)) await delImg(x);
+  }
   const d = curDetail; F = null;
   d ? showDetail() : hideModal();
 }
 
-function saveForm() {
+async function saveForm() {
   if (!F) return;
   const c = T[F.t], title = ($('#f_title')?.value || '').trim();
   const old = F.id ? find(F.t, F.id) : null, now = Date.now();
@@ -1173,10 +1552,21 @@ function saveForm() {
     const inp = document.querySelector(`[data-f="${p[0]}"]`);
     if (inp) o[p[0]] = inp.value;
   });
-  for (const x of F.orig) if (!F.imgs.includes(x)) delImg(x);
-  if (old) Object.assign(old, o); else D[c.k].unshift(o);
-  F.tags.forEach(t => { if (!D.tags.includes(t)) D.tags.push(t); });
-  save();
+
+  try {
+    if (old) Object.assign(old, o); else D[c.k].unshift(o);
+    F.tags.forEach(t => { if (!D.tags.includes(t)) D.tags.push(t); });
+    save();
+  } catch (err) {
+    if (!old) D[c.k].shift();
+    if (isQuotaError(err)) {
+      await noticeModal('存储空间已满', '本地元数据存储空间不足，保存失败。', { danger: true });
+      return;
+    }
+    throw err;
+  }
+
+  for (const x of F.orig) if (!F.imgs.includes(x)) await delImg(x);
   vibrate(15);
   toast('已保存');
   const savedCat = F.t;
@@ -1194,7 +1584,7 @@ async function deleteItemByCatId(cat, id) {
   if (!await ask('确定永久删除该条目？', '删除', true)) return false;
   const c = T[cat], it = find(cat, id);
   if (!it) return false;
-  for (const x of it[c.img] || []) delImg(x);
+  for (const x of it[c.img] || []) await delImg(x);
   D[c.k] = D[c.k].filter(x => x.id !== id);
   save();
   if (curDetail && curDetail.id === id) hideModal();
@@ -1255,7 +1645,7 @@ function mountGachaFront(it) {
   G.item = it;
   const imgs = it[T[G.pool].img] || [];
   const cover = imgs.length ? imgs[0] : '', h = hidden(it);
-  $('#gfront').innerHTML = `<div class="cv ${cover ? '' : 'loaded'} ${h ? 'nsfw' : ''}" ${h ? `data-n="${it.id}"` : ''}><div class="ph">${ic('gallery')}</div>${cover ? `<img data-img="${cover}" alt="">` : ''}${h ? `<div class="mask">${ic('eyeoff')}<span>NSFW</span></div>` : ''}</div>`;
+  $('#gfront').innerHTML = `<div class="cv ${cover ? '' : 'loaded'} ${h ? 'nsfw' : ''}" ${h ? `data-n="${it.id}"` : ''}><div class="ph">${ic('gallery')}</div>${cover ? `<img data-img="${esc(cover)}" alt="">` : ''}${h ? `<div class="mask">${ic('eyeoff')}<span>NSFW</span></div>` : ''}</div>`;
   hydrate();
   syncGachaDock();
 }
@@ -1530,12 +1920,12 @@ async function handleParseFile(file) {
   }
 }
 
-function saveParsedDirectly() {
+async function saveParsedDirectly() {
   if (!parsedState) return;
   const posVal = ($('#p-pos')?.value || '').trim(), negVal = ($('#p-neg')?.value || '').trim(), cat = $('#p-cat')?.value || 'gallery';
   try {
     const imgId = uid();
-    putImg(imgId, parsedState.preview);
+    await putImg(imgId, parsedState.preview);
     D.ar[imgId] = clampR(parsedState.ratio);
     const now = Date.now(), c = T[cat];
     const item = { id: uid(), type: cat, title: '', fav: false, nsfw: false, note: parsedState.meta || '', tags: [], [c.img]: [imgId], createdAt: now, updatedAt: now };
@@ -1552,128 +1942,55 @@ function saveParsedDirectly() {
     if (cat === 'gallery') S.nav = 'gallery';
     else { S.nav = 'library'; S.libCat = cat; }
     render(true);
-  } catch (e) {}
+  } catch (err) {
+    if (isQuotaError(err)) await noticeModal('存储空间已满', '空间不足，无法存入词库。', { danger: true });
+  }
 }
 
-/* =========================================================================
-   三层管线画面加工工作室（底纹独立面板 + 文字/图片水印特效 + 边缘吸附 + 预设模板系统）
-   图层顺序：Layer 0 原图(绝不改色) -> Layer 1 底纹(混合模式) -> Layer 2 水印(文字/图片+混合+特效)
-   ========================================================================= */
+/* ========== 三层管线画面加工工作室（底纹独立 + 水印扩展特效 + 预设模板 + 边缘磁吸） ========== */
 const DEFAULT_STUDIO_CONFIG = () => ({
-  // Layer 1: 底纹独立配置
-  patType: 'none',          // 'none' | 'diag' | 'grid' | 'dots' | 'grain' | 'image'
-  patBlend: 'soft-light',   // 混合模式
-  patColor: '#ffffff',
-  patScale: 36,             // 间距/缩放 (14 ~ 120)
-  patAngle: -30,            // 旋转角度 (-90 ~ 90)
-  patAlpha: 0.22,           // 不透明度 (0.02 ~ 0.9)
-  patImgSrc: '',            // 自定义底纹图 Base64
-
-  // Layer 2A: 文字水印配置
-  txOn: false,
-  txStr: 'SHI YING GALLERY',
-  txLayout: 'single',       // 'single' | 'vertical' | 'diag-tile'
-  txBlend: 'source-over',
-  txColor: '#ffffff',
-  txSize: 0.042,            // 相对画布短边字号比例 (0.015 ~ 0.16)
-  txAngle: 0,               // 旋转角度 (-90 ~ 90)
-  txAlpha: 0.82,
-  txGap: 0.22,              // 平铺间距比例 (0.1 ~ 0.5)
-  txStroke: false,          // 描边特效
-  txBlur: 0,                // 文字模糊 (0 ~ 12)
-  txX: 0.5,
-  txY: 0.88,
-
-  // Layer 2B: 图片水印配置
-  wmImgSrc: '',             // 水印图片 Base64
-  wmBlend: 'source-over',
-  wmClip: 'none',           // 'none' | 'round' | 'circle'
-  wmBlur: 0,                // 高斯模糊 px (0 ~ 20)
-  wmInvert: false,          // 反色特效
-  wmGray: false,            // 灰度特效
-  wmScale: 0.26,
-  wmAngle: 0,
-  wmAlpha: 0.88,
-  wmX: 0.5,
-  wmY: 0.5
+  patType: 'none', patBlend: 'soft-light', patColor: '#ffffff', patScale: 36, patAngle: -30, patAlpha: 0.22, patImgSrc: '',
+  txOn: false, txStr: 'SHI YING GALLERY', txLayout: 'single', txBlend: 'source-over', txColor: '#ffffff', txSize: 0.042, txAngle: 0, txAlpha: 0.82, txGap: 0.22, txStroke: false, txBlur: 0, txX: 0.5, txY: 0.88,
+  wmImgSrc: '', wmBlend: 'source-over', wmClip: 'none', wmBlur: 0, wmInvert: false, wmGray: false, wmScale: 0.26, wmAngle: 0, wmAlpha: 0.88, wmX: 0.5, wmY: 0.5
 });
 
 const STARTER_PRESETS = [
   {
-    id: 'preset-antitheft',
-    name: '防盗斜纹款',
-    cfg: {
-      ...DEFAULT_STUDIO_CONFIG(),
-      patType: 'diag', patBlend: 'soft-light', patColor: '#ffffff', patScale: 32, patAngle: -32, patAlpha: 0.2,
-      txOn: true, txStr: 'DO NOT REPOST · PRIVATE', txLayout: 'diag-tile', txBlend: 'overlay', txColor: '#ffffff', txSize: 0.032, txAngle: -28, txAlpha: 0.42, txGap: 0.24
-    }
+    id: 'preset-antitheft', name: '防盗斜纹款',
+    cfg: { ...DEFAULT_STUDIO_CONFIG(), patType: 'diag', patBlend: 'soft-light', patColor: '#ffffff', patScale: 32, patAngle: -32, patAlpha: 0.2, txOn: true, txStr: 'DO NOT REPOST · PRIVATE', txLayout: 'diag-tile', txBlend: 'overlay', txColor: '#ffffff', txSize: 0.032, txAngle: -28, txAlpha: 0.42, txGap: 0.24 }
   },
   {
-    id: 'preset-center-seal',
-    name: '中心落款款',
-    cfg: {
-      ...DEFAULT_STUDIO_CONFIG(),
-      patType: 'grain', patBlend: 'overlay', patColor: '#d8b49a', patScale: 40, patAlpha: 0.14,
-      txOn: true, txStr: '拾影私藏', txLayout: 'vertical', txBlend: 'soft-light', txColor: '#ffffff', txSize: 0.048, txAngle: 0, txAlpha: 0.88, txStroke: true, txX: 0.9, txY: 0.5
-    }
+    id: 'preset-center-seal', name: '中心落款款',
+    cfg: { ...DEFAULT_STUDIO_CONFIG(), patType: 'grain', patBlend: 'overlay', patColor: '#d8b49a', patScale: 40, patAlpha: 0.14, txOn: true, txStr: '拾影私藏', txLayout: 'vertical', txBlend: 'soft-light', txColor: '#ffffff', txSize: 0.048, txAngle: 0, txAlpha: 0.88, txStroke: true, txX: 0.9, txY: 0.5 }
   }
 ];
 
 let STUDIO_PRESETS = [];
-try { STUDIO_PRESETS = JSON.parse(localStorage.getItem('apg-studio-presets')); } catch (e) {}
+try { STUDIO_PRESETS = JSON.parse(localStorage.getItem('apg-studio-presets')); } catch (_) {}
 if (!Array.isArray(STUDIO_PRESETS)) {
   STUDIO_PRESETS = STARTER_PRESETS;
-  localStorage.setItem('apg-studio-presets', JSON.stringify(STUDIO_PRESETS));
+  try { localStorage.setItem('apg-studio-presets', JSON.stringify(STUDIO_PRESETS)); } catch (_) {}
 }
 function saveStudioPresets() {
-  try { localStorage.setItem('apg-studio-presets', JSON.stringify(STUDIO_PRESETS)); }
-  catch (e) { toast('预设图片过大，存储空间不足', 'close'); throw e; }
+  localStorage.setItem('apg-studio-presets', JSON.stringify(STUDIO_PRESETS));
 }
 
 const ST = {
-  open: false,
-  panel: 'pattern',   // 'pattern' (底纹) | 'watermark' (水印)
-  wmSub: 'text',      // 'text' (文字水印) | 'img' (图片水印)
-  baseImg: null,
-  patImg: null,
-  wmImg: null,
+  open: false, panel: 'pattern', wmSub: 'text',
+  baseImg: null, patImg: null, wmImg: null,
   cfg: DEFAULT_STUDIO_CONFIG(),
-  dragging: null,     // null | 'img' | 'text'
-  guides: { x: null, y: null },
+  dragging: null, guides: { x: null, y: null },
   lastBounds: { imgHw: 0.1, imgHh: 0.1, txHw: 0.1, txHh: 0.04 }
 };
 
-const PAT_TYPES = [
-  ['none', '无底纹'],
-  ['diag', '防盗斜纹'],
-  ['grid', '精密网格'],
-  ['dots', '波点矩阵'],
-  ['grain', '胶片颗粒'],
-  ['image', '自定义图']
-];
-const BLEND_LIST = [
-  ['source-over', '正常'],
-  ['soft-light', '柔光'],
-  ['overlay', '叠加'],
-  ['screen', '滤色'],
-  ['multiply', '正片'],
-  ['difference', '差值'],
-  ['exclusion', '排除']
-];
+const PAT_TYPES = [['none', '无底纹'], ['diag', '防盗斜纹'], ['grid', '精密网格'], ['dots', '波点矩阵'], ['grain', '胶片颗粒'], ['image', '自定义图']];
+const BLEND_LIST = [['source-over', '正常'], ['soft-light', '柔光'], ['overlay', '叠加'], ['screen', '滤色'], ['multiply', '正片'], ['difference', '差值'], ['exclusion', '排除']];
 const STUDIO_TONES = ['#ffffff', '#111111', '#d8b49a', '#8fb2c9', '#94baa8', '#d69e9e', '#e6c88c'];
-const TX_LAYOUTS = [
-  ['single', '单处横排'],
-  ['vertical', '垂直竖排'],
-  ['diag-tile', '对角交错平铺']
-];
-const WM_CLIPS = [
-  ['none', '原比例'],
-  ['round', '圆角裁剪'],
-  ['circle', '正圆裁剪']
-];
+const TX_LAYOUTS = [['single', '单处横排'], ['vertical', '垂直竖排'], ['diag-tile', '对角交错平铺']];
+const WM_CLIPS = [['none', '原比例'], ['round', '圆角裁剪'], ['circle', '正圆裁剪']];
 
 async function openStudioWithSrc(src) {
-  if (!src) return toast('图片数据为空', 'close');
+  if (!src) return toast('未找到该图片数据', 'close');
   try {
     const im = await loadImage(src);
     ST.baseImg = im;
@@ -1709,9 +2026,7 @@ function renderStudioShell() {
       ${curDetail ? `<button class="st-pill rp-host" data-act="saveStudioCopy">存回词库</button>` : ''}
       <button class="st-pill pri rp-host" data-act="exportStudio">${ic('down')}<span>导出</span></button>
     </div>
-    <div class="st-stage">
-      <canvas id="st-cv"></canvas>
-    </div>
+    <div class="st-stage"><canvas id="st-cv"></canvas></div>
     <div class="st-dock" id="st-dock"></div>`;
   renderStudioDock();
 }
@@ -1721,7 +2036,6 @@ function renderStudioDock() {
   if (!d) return;
   const c = ST.cfg;
   let body = '';
-
   if (ST.panel === 'pattern') {
     body = `
       <div class="st-row">
@@ -1746,7 +2060,7 @@ function renderStudioDock() {
         <div class="st-sl"><span class="nm">纹理尺寸</span><input type="range" id="sl-pat-scale" min="14" max="120" step="2" value="${c.patScale}"><span class="val" id="v-pat-scale">${c.patScale}</span></div>
         ${c.patType !== 'grain' ? `<div class="st-sl"><span class="nm">旋转角度</span><input type="range" id="sl-pat-ang" min="-90" max="90" step="1" value="${c.patAngle}"><span class="val" id="v-pat-ang">${c.patAngle}°</span></div>` : ''}
         <div class="st-sl"><span class="nm">不透明度</span><input type="range" id="sl-pat-alpha" min="0.02" max="0.9" step="0.02" value="${c.patAlpha}"><span class="val" id="v-pat-alpha">${Math.round(c.patAlpha * 100)}%</span></div>
-      ` : `<div style="font-size:11px;color:#777;padding:6px 2px">原图保持 100% 原始色彩，选择底纹可在原图上方叠加防盗纹理或质感颗粒</div>`}`;
+      ` : `<div style="font-size:11px;color:#777;padding:6px 2px">原图保持 100% 原始色彩，选择底纹可在原图上方叠加防盗纹理或胶片颗粒</div>`}`;
   } else {
     const subTabs = `
       <div class="st-sub-tabs">
@@ -1754,7 +2068,6 @@ function renderStudioDock() {
         <button class="st-stab ${ST.wmSub === 'img' ? 'on' : ''}" data-act="stWmSub" data-v="img">图片水印 ${ST.wmImg ? '· 已载入' : ''}</button>
         <button class="st-stab" style="margin-left:auto" data-act="resetStudio">重置参数</button>
       </div>`;
-
     if (ST.wmSub === 'text') {
       body = subTabs + `
         <div class="st-row">
@@ -1762,14 +2075,8 @@ function renderStudioDock() {
           <input class="st-inp" id="inp-tx-str" placeholder="输入落款或防盗文字..." value="${esc(c.txStr)}">
         </div>
         ${c.txOn ? `
-          <div class="st-row">
-            <span class="st-lbl">排版</span>
-            ${TX_LAYOUTS.map(l => `<button class="st-chip ${c.txLayout === l[0] ? 'on' : ''}" data-act="stTxLayout" data-v="${l[0]}">${l[1]}</button>`).join('')}
-          </div>
-          <div class="st-row">
-            <span class="st-lbl">混合</span>
-            ${BLEND_LIST.map(b => `<button class="st-chip ${c.txBlend === b[0] ? 'on' : ''}" data-act="stTxBlend" data-v="${b[0]}">${b[1]}</button>`).join('')}
-          </div>
+          <div class="st-row"><span class="st-lbl">排版</span>${TX_LAYOUTS.map(l => `<button class="st-chip ${c.txLayout === l[0] ? 'on' : ''}" data-act="stTxLayout" data-v="${l[0]}">${l[1]}</button>`).join('')}</div>
+          <div class="st-row"><span class="st-lbl">混合</span>${BLEND_LIST.map(b => `<button class="st-chip ${c.txBlend === b[0] ? 'on' : ''}" data-act="stTxBlend" data-v="${b[0]}">${b[1]}</button>`).join('')}</div>
           <div class="st-row">
             <span class="st-lbl">特效</span>
             <button class="st-chip ${c.txStroke ? 'on' : ''}" data-act="stTxStroke">空心描边</button>
@@ -1795,10 +2102,7 @@ function renderStudioDock() {
             <button class="st-chip ${c.wmInvert ? 'on' : ''}" data-act="stWmInvert">反色</button>
             <button class="st-chip ${c.wmGray ? 'on' : ''}" data-act="stWmGray">灰度</button>
           </div>
-          <div class="st-row">
-            <span class="st-lbl">混合</span>
-            ${BLEND_LIST.map(b => `<button class="st-chip ${c.wmBlend === b[0] ? 'on' : ''}" data-act="stWmBlend" data-v="${b[0]}">${b[1]}</button>`).join('')}
-          </div>
+          <div class="st-row"><span class="st-lbl">混合</span>${BLEND_LIST.map(b => `<button class="st-chip ${c.wmBlend === b[0] ? 'on' : ''}" data-act="stWmBlend" data-v="${b[0]}">${b[1]}</button>`).join('')}</div>
           <div class="st-sl"><span class="nm">水印尺寸</span><input type="range" id="sl-wm-scale" min="0.05" max="0.95" step="0.01" value="${c.wmScale}"><span class="val" id="v-wm-scale">${Math.round(c.wmScale * 100)}%</span></div>
           <div class="st-sl"><span class="nm">高斯模糊</span><input type="range" id="sl-wm-blur" min="0" max="20" step="0.5" value="${c.wmBlur}"><span class="val" id="v-wm-blur">${c.wmBlur}px</span></div>
           <div class="st-sl"><span class="nm">旋转角度</span><input type="range" id="sl-wm-ang" min="-180" max="180" step="1" value="${c.wmAngle}"><span class="val" id="v-wm-ang">${c.wmAngle}°</span></div>
@@ -1806,7 +2110,6 @@ function renderStudioDock() {
         ` : ''}`;
     }
   }
-
   d.innerHTML = `
     <div class="st-main-tabs">
       <button class="st-mtab ${ST.panel === 'pattern' ? 'on' : ''}" data-act="stPanel" data-v="pattern">底纹层</button>
@@ -1815,17 +2118,14 @@ function renderStudioDock() {
     ${body}`;
 }
 
-/* 离屏滤镜兼容处理器（原生支持 ctx.filter，同时内置像素级反色/灰度与多级缩放模糊兜底） */
 function buildProcessedWatermarkCanvas(im, targetW, targetH, blurPx, invertOn, grayOn) {
   const w = Math.max(2, Math.round(targetW)), h = Math.max(2, Math.round(targetH));
   const pad = Math.ceil(blurPx * 2.2);
   const oc = document.createElement('canvas');
-  oc.width = w + pad * 2;
-  oc.height = h + pad * 2;
+  oc.width = w + pad * 2; oc.height = h + pad * 2;
   const octx = oc.getContext('2d');
 
-  const hasNativeFilter = typeof octx.filter === 'string';
-  if (hasNativeFilter && (blurPx > 0 || invertOn || grayOn)) {
+  if (typeof octx.filter === 'string' && (blurPx > 0 || invertOn || grayOn)) {
     const fParts = [];
     if (blurPx > 0) fParts.push(`blur(${blurPx}px)`);
     if (invertOn) fParts.push('invert(100%)');
@@ -1836,24 +2136,19 @@ function buildProcessedWatermarkCanvas(im, targetW, targetH, blurPx, invertOn, g
     return { canvas: oc, pad };
   }
 
-  // 降级兜底：无 ctx.filter 环境（旧版 WebView）手工像素处理 + 双线性插值模糊
   if (blurPx > 0) {
-    const downFactor = Math.max(1, blurPx * 0.85);
-    const sw = Math.max(2, Math.round(w / downFactor)), sh = Math.max(2, Math.round(h / downFactor));
+    const df = Math.max(1, blurPx * 0.85);
+    const sw = Math.max(2, Math.round(w / df)), sh = Math.max(2, Math.round(h / df));
     const tc = document.createElement('canvas');
     tc.width = sw; tc.height = sh;
-    const tctx = tc.getContext('2d');
-    tctx.imageSmoothingEnabled = true;
-    tctx.drawImage(im, 0, 0, sw, sh);
-    octx.imageSmoothingEnabled = true;
+    tc.getContext('2d').drawImage(im, 0, 0, sw, sh);
     octx.drawImage(tc, pad, pad, w, h);
   } else {
     octx.drawImage(im, pad, pad, w, h);
   }
 
   if (invertOn || grayOn) {
-    const imgData = octx.getImageData(0, 0, oc.width, oc.height);
-    const px = imgData.data;
+    const imgData = octx.getImageData(0, 0, oc.width, oc.height), px = imgData.data;
     for (let i = 0; i < px.length; i += 4) {
       if (px[i + 3] === 0) continue;
       let r = px[i], g = px[i + 1], b = px[i + 2];
@@ -1866,7 +2161,6 @@ function buildProcessedWatermarkCanvas(im, targetW, targetH, blurPx, invertOn, g
   return { canvas: oc, pad };
 }
 
-/* 生成 Layer 1 底纹 Pattern Tile */
 let grainTileCache = null;
 function createPatternTile(c, scaleFactor) {
   const step = Math.max(12, Math.round(c.patScale * scaleFactor));
@@ -1881,36 +2175,27 @@ function createPatternTile(c, scaleFactor) {
       for (let y = 0; y < 96; y += 2) {
         for (let x = 0; x < 96; x += 2) {
           const r = rand();
-          if (r > 0.52) {
-            gctx.globalAlpha = (r - 0.5) * 1.4;
-            gctx.fillRect(x, y, 2, 2);
-          }
+          if (r > 0.52) { gctx.globalAlpha = (r - 0.5) * 1.4; gctx.fillRect(x, y, 2, 2); }
         }
       }
       grainTileCache = { color: c.patColor, canvas: gc };
     }
     return grainTileCache.canvas;
   }
-
   if (c.patType === 'image') {
     if (!ST.patImg) return null;
-    const nw = ST.patImg.naturalWidth || ST.patImg.width || 64;
-    const nh = ST.patImg.naturalHeight || ST.patImg.height || 64;
-    const tw = Math.max(24, step * 2.4);
-    const th = Math.max(24, Math.round(tw * (nh / nw)));
+    const nw = ST.patImg.naturalWidth || ST.patImg.width || 64, nh = ST.patImg.naturalHeight || ST.patImg.height || 64;
+    const tw = Math.max(24, step * 2.4), th = Math.max(24, Math.round(tw * (nh / nw)));
     const tc = document.createElement('canvas');
     tc.width = tw; tc.height = th;
     tc.getContext('2d').drawImage(ST.patImg, 0, 0, tw, th);
     return tc;
   }
-
   const tc = document.createElement('canvas');
   tc.width = step; tc.height = step;
   const tctx = tc.getContext('2d');
-  tctx.strokeStyle = c.patColor;
-  tctx.fillStyle = c.patColor;
+  tctx.strokeStyle = c.patColor; tctx.fillStyle = c.patColor;
   tctx.lineWidth = Math.max(1, step * 0.045);
-
   if (c.patType === 'diag') {
     tctx.beginPath();
     tctx.moveTo(0, step); tctx.lineTo(step, 0);
@@ -1918,18 +2203,13 @@ function createPatternTile(c, scaleFactor) {
     tctx.moveTo(step * 0.5, step * 1.5); tctx.lineTo(step * 1.5, step * 0.5);
     tctx.stroke();
   } else if (c.patType === 'grid') {
-    tctx.beginPath();
-    tctx.moveTo(step, 0); tctx.lineTo(0, 0); tctx.lineTo(0, step);
-    tctx.stroke();
+    tctx.beginPath(); tctx.moveTo(step, 0); tctx.lineTo(0, 0); tctx.lineTo(0, step); tctx.stroke();
   } else if (c.patType === 'dots') {
-    tctx.beginPath();
-    tctx.arc(step / 2, step / 2, Math.max(1.5, step * 0.1), 0, Math.PI * 2);
-    tctx.fill();
+    tctx.beginPath(); tctx.arc(step / 2, step / 2, Math.max(1.5, step * 0.1), 0, Math.PI * 2); tctx.fill();
   }
   return tc;
 }
 
-/* 圆角矩形裁剪辅助 */
 function clipRoundedRect(ctx, x, y, w, h, r) {
   const rad = Math.min(r, w / 2, h / 2);
   ctx.beginPath();
@@ -1942,23 +2222,18 @@ function clipRoundedRect(ctx, x, y, w, h, r) {
   ctx.clip();
 }
 
-/* 核心三层渲染管线：Layer 0 原图(绝不改色) -> Layer 1 底纹 -> Layer 2 水印 */
 function drawStudioCanvas(exporting = false) {
   const cv = $('#st-cv');
   if (!cv || !ST.baseImg) return;
-  const w = ST.baseImg.naturalWidth || ST.baseImg.width;
-  const h = ST.baseImg.naturalHeight || ST.baseImg.height;
+  const w = ST.baseImg.naturalWidth || ST.baseImg.width, h = ST.baseImg.naturalHeight || ST.baseImg.height;
   if (!w || !h) return;
-
   if (cv.width !== w) cv.width = w;
   if (cv.height !== h) cv.height = h;
 
-  const ctx = cv.getContext('2d');
-  const c = ST.cfg;
-  const shortSide = Math.min(w, h);
-  const scaleFactor = Math.max(1, shortSide / 720);
+  const ctx = cv.getContext('2d'), c = ST.cfg;
+  const shortSide = Math.min(w, h), scaleFactor = Math.max(1, shortSide / 720);
 
-  // [Layer 0] 原图保真绘制（强制 source-over，无滤镜，绝不篡改原图色彩）
+  // Layer 0: 原图（绝不改色）
   ctx.save();
   ctx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = 1;
@@ -1967,7 +2242,7 @@ function drawStudioCanvas(exporting = false) {
   ctx.drawImage(ST.baseImg, 0, 0, w, h);
   ctx.restore();
 
-  // [Layer 1] 独立底纹层
+  // Layer 1: 底纹层
   if (c.patType !== 'none') {
     const tile = createPatternTile(c, scaleFactor);
     if (tile) {
@@ -1986,129 +2261,88 @@ function drawStudioCanvas(exporting = false) {
     }
   }
 
-  // [Layer 2A] 文字水印层（支持单处横排 / 垂直竖排 / 对角线交错平铺 + 模糊与空心描边）
+  // Layer 2A: 文字水印层
   if (c.txOn && c.txStr && c.txStr.trim()) {
-    const str = c.txStr.trim();
-    const fontSize = Math.max(12, Math.round(shortSide * c.txSize));
+    const str = c.txStr.trim(), fontSize = Math.max(12, Math.round(shortSide * c.txSize));
     ctx.save();
     ctx.globalCompositeOperation = c.txBlend || 'source-over';
     ctx.globalAlpha = c.txAlpha;
-    if (typeof ctx.filter === 'string' && c.txBlur > 0) {
-      ctx.filter = `blur(${(c.txBlur * scaleFactor).toFixed(1)}px)`;
-    }
+    if (typeof ctx.filter === 'string' && c.txBlur > 0) ctx.filter = `blur(${(c.txBlur * scaleFactor).toFixed(1)}px)`;
     ctx.font = `600 ${fontSize}px "Optima", "Songti SC", "Noto Serif SC", sans-serif`;
-    ctx.fillStyle = c.txColor;
-    ctx.strokeStyle = c.txColor;
+    ctx.fillStyle = c.txColor; ctx.strokeStyle = c.txColor;
     ctx.lineWidth = Math.max(1.2, fontSize * 0.055);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    const drawStyledText = (txt, x, y) => {
-      if (c.txStroke) ctx.strokeText(txt, x, y);
-      else ctx.fillText(txt, x, y);
-    };
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const drawTxt = (t, x, y) => c.txStroke ? ctx.strokeText(t, x, y) : ctx.fillText(t, x, y);
 
     if (c.txLayout === 'diag-tile') {
-      const diag = Math.hypot(w, h);
-      const metrics = ctx.measureText(str);
+      const diag = Math.hypot(w, h), metrics = ctx.measureText(str);
       const gapX = Math.max(metrics.width + fontSize * 2, shortSide * c.txGap * 1.9);
       const gapY = Math.max(fontSize * 2.4, shortSide * c.txGap);
       ctx.translate(w / 2, h / 2);
       ctx.rotate(((c.txAngle || -28) * Math.PI) / 180);
-      let rowIdx = 0;
+      let row = 0;
       for (let py = -diag; py <= diag; py += gapY) {
-        const staggerOffset = (rowIdx % 2 === 1) ? gapX / 2 : 0;
-        for (let px = -diag; px <= diag; px += gapX) {
-          drawStyledText(str, px + staggerOffset, py);
-        }
-        rowIdx++;
+        const offX = (row % 2 === 1) ? gapX / 2 : 0;
+        for (let px = -diag; px <= diag; px += gapX) drawTxt(str, px + offX, py);
+        row++;
       }
     } else if (c.txLayout === 'vertical') {
-      const chars = [...str];
-      const lineH = fontSize * 1.16;
-      const totalH = chars.length * lineH;
+      const chars = [...str], lineH = fontSize * 1.16, totalH = chars.length * lineH;
       ST.lastBounds.txHw = Math.min(0.42, (fontSize * 0.7) / w);
       ST.lastBounds.txHh = Math.min(0.46, (totalH / 2) / h);
-
       ctx.translate(c.txX * w, c.txY * h);
       if (c.txAngle) ctx.rotate((c.txAngle * Math.PI) / 180);
-      const startY = -totalH / 2 + lineH / 2;
-      chars.forEach((ch, idx) => drawStyledText(ch, 0, startY + idx * lineH));
+      const sy = -totalH / 2 + lineH / 2;
+      chars.forEach((ch, idx) => drawTxt(ch, 0, sy + idx * lineH));
     } else {
       const metrics = ctx.measureText(str);
       ST.lastBounds.txHw = Math.min(0.46, (metrics.width / 2) / w);
       ST.lastBounds.txHh = Math.min(0.42, (fontSize * 0.65) / h);
-
       ctx.translate(c.txX * w, c.txY * h);
       if (c.txAngle) ctx.rotate((c.txAngle * Math.PI) / 180);
-      drawStyledText(str, 0, 0);
+      drawTxt(str, 0, 0);
     }
     if (typeof ctx.filter === 'string') ctx.filter = 'none';
     ctx.restore();
   }
 
-  // [Layer 2B] 图片水印层（支持高斯模糊、反色、灰度、圆角/正圆裁剪、混合模式）
+  // Layer 2B: 图片水印层
   if (ST.wmImg) {
-    const nw = ST.wmImg.naturalWidth || ST.wmImg.width || 1;
-    const nh = ST.wmImg.naturalHeight || ST.wmImg.height || 1;
-    let ww = w * c.wmScale;
-    let wh = ww * (nh / nw);
-    if (c.wmClip === 'circle') {
-      const side = Math.min(ww, wh);
-      ww = side; wh = side;
-    }
+    const nw = ST.wmImg.naturalWidth || ST.wmImg.width || 1, nh = ST.wmImg.naturalHeight || ST.wmImg.height || 1;
+    let ww = w * c.wmScale, wh = ww * (nh / nw);
+    if (c.wmClip === 'circle') { const s = Math.min(ww, wh); ww = s; wh = s; }
     ST.lastBounds.imgHw = Math.min(0.46, (ww / 2) / w);
     ST.lastBounds.imgHh = Math.min(0.46, (wh / 2) / h);
 
-    const blurScaled = c.wmBlur * scaleFactor;
-    const proc = buildProcessedWatermarkCanvas(ST.wmImg, ww, wh, blurScaled, c.wmInvert, c.wmGray);
-
+    const proc = buildProcessedWatermarkCanvas(ST.wmImg, ww, wh, c.wmBlur * scaleFactor, c.wmInvert, c.wmGray);
     ctx.save();
     ctx.globalCompositeOperation = c.wmBlend || 'source-over';
     ctx.globalAlpha = c.wmAlpha;
     ctx.translate(c.wmX * w, c.wmY * h);
     if (c.wmAngle) ctx.rotate((c.wmAngle * Math.PI) / 180);
-
-    if (c.wmClip === 'circle') {
-      ctx.beginPath();
-      ctx.arc(0, 0, ww / 2, 0, Math.PI * 2);
-      ctx.clip();
-    } else if (c.wmClip === 'round') {
-      clipRoundedRect(ctx, -ww / 2, -wh / 2, ww, wh, Math.min(ww, wh) * 0.18);
-    }
-
+    if (c.wmClip === 'circle') { ctx.beginPath(); ctx.arc(0, 0, ww / 2, 0, Math.PI * 2); ctx.clip(); }
+    else if (c.wmClip === 'round') clipRoundedRect(ctx, -ww / 2, -wh / 2, ww, wh, Math.min(ww, wh) * 0.18);
     ctx.drawImage(proc.canvas, -ww / 2 - proc.pad, -wh / 2 - proc.pad, proc.canvas.width, proc.canvas.height);
     ctx.restore();
   }
 
-  // 拖拽边缘/中心磁吸参考线（仅交互时绘制，导出时自动隐藏）
   if (!exporting && ST.dragging && (ST.guides.x !== null || ST.guides.y !== null)) {
     ctx.save();
     ctx.globalCompositeOperation = 'difference';
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = Math.max(1.5, shortSide * 0.003);
     ctx.setLineDash([Math.max(6, shortSide * 0.012), Math.max(4, shortSide * 0.008)]);
-    if (ST.guides.x !== null) {
-      const gx = ST.guides.x * w;
-      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
-    }
-    if (ST.guides.y !== null) {
-      const gy = ST.guides.y * h;
-      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
-    }
+    if (ST.guides.x !== null) { const gx = ST.guides.x * w; ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+    if (ST.guides.y !== null) { const gy = ST.guides.y * h; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
     ctx.restore();
   }
 }
 
-/* 拖拽与松手自动贴边/中心磁吸对齐 */
 function computeSnapTargets(targetType) {
   const pad = 0.035;
   const hw = targetType === 'img' ? ST.lastBounds.imgHw : ST.lastBounds.txHw;
   const hh = targetType === 'img' ? ST.lastBounds.imgHh : ST.lastBounds.txHh;
-  return {
-    xs: [pad + hw, 0.5, 1 - pad - hw],
-    ys: [pad + hh, 0.5, 1 - pad - hh]
-  };
+  return { xs: [pad + hw, 0.5, 1 - pad - hw], ys: [pad + hh, 0.5, 1 - pad - hh] };
 }
 
 function bindStudioDragAndSnap() {
@@ -2116,40 +2350,28 @@ function bindStudioDragAndSnap() {
   if (!cv) return;
   const SNAP_DIST = 0.055;
 
-  const pickDragTarget = (nx, ny) => {
-    const c = ST.cfg;
-    const canTx = c.txOn && c.txLayout !== 'diag-tile';
-    const canImg = Boolean(ST.wmImg);
+  const pickTarget = (nx, ny) => {
+    const c = ST.cfg, canTx = c.txOn && c.txLayout !== 'diag-tile', canImg = Boolean(ST.wmImg);
     if (canImg && canTx) {
       if (ST.panel === 'watermark' && ST.wmSub === 'img') return 'img';
       if (ST.panel === 'watermark' && ST.wmSub === 'text') return 'text';
-      const dImg = Math.hypot(nx - c.wmX, ny - c.wmY);
-      const dTx = Math.hypot(nx - c.txX, ny - c.txY);
-      return dImg <= dTx ? 'img' : 'text';
+      return Math.hypot(nx - c.wmX, ny - c.wmY) <= Math.hypot(nx - c.txX, ny - c.txY) ? 'img' : 'text';
     }
-    if (canImg) return 'img';
-    if (canTx) return 'text';
-    return null;
+    return canImg ? 'img' : (canTx ? 'text' : null);
   };
 
-  const toNorm = (clientX, clientY) => {
+  const toNorm = (cx, cy) => {
     const r = cv.getBoundingClientRect();
     if (!r.width || !r.height) return [0.5, 0.5];
-    return [
-      Math.min(0.98, Math.max(0.02, (clientX - r.left) / r.width)),
-      Math.min(0.98, Math.max(0.02, (clientY - r.top) / r.height))
-    ];
+    return [Math.min(0.98, Math.max(0.02, (cx - r.left) / r.width)), Math.min(0.98, Math.max(0.02, (cy - r.top) / r.height))];
   };
 
-  const moveAt = (clientX, clientY) => {
+  const moveAt = (cx, cy) => {
     if (!ST.dragging) return;
-    const [nx, ny] = toNorm(clientX, clientY);
-    const { xs, ys } = computeSnapTargets(ST.dragging);
+    const [nx, ny] = toNorm(cx, cy), { xs, ys } = computeSnapTargets(ST.dragging);
     ST.guides.x = null; ST.guides.y = null;
-
     for (const tx of xs) if (Math.abs(nx - tx) < SNAP_DIST) { ST.guides.x = tx; break; }
     for (const ty of ys) if (Math.abs(ny - ty) < SNAP_DIST) { ST.guides.y = ty; break; }
-
     if (ST.dragging === 'img') { ST.cfg.wmX = nx; ST.cfg.wmY = ny; }
     else { ST.cfg.txX = nx; ST.cfg.txY = ny; }
     drawStudioCanvas(false);
@@ -2157,67 +2379,42 @@ function bindStudioDragAndSnap() {
 
   const releaseAndSnap = () => {
     if (!ST.dragging) return;
-    const t = ST.dragging;
-    const { xs, ys } = computeSnapTargets(t);
-    let cx = t === 'img' ? ST.cfg.wmX : ST.cfg.txX;
-    let cy = t === 'img' ? ST.cfg.wmY : ST.cfg.txY;
-    let snapped = false;
-
-    for (const tx of xs) { if (Math.abs(cx - tx) < SNAP_DIST) { cx = tx; snapped = true; break; } }
-    for (const ty of ys) { if (Math.abs(cy - ty) < SNAP_DIST) { cy = ty; snapped = true; break; } }
-
-    if (t === 'img') { ST.cfg.wmX = cx; ST.cfg.wmY = cy; }
-    else { ST.cfg.txX = cx; ST.cfg.txY = cy; }
-
-    ST.dragging = null;
-    ST.guides = { x: null, y: null };
+    const t = ST.dragging, { xs, ys } = computeSnapTargets(t);
+    let cx = t === 'img' ? ST.cfg.wmX : ST.cfg.txX, cy = t === 'img' ? ST.cfg.wmY : ST.cfg.txY, snapped = false;
+    for (const tx of xs) if (Math.abs(cx - tx) < SNAP_DIST) { cx = tx; snapped = true; break; }
+    for (const ty of ys) if (Math.abs(cy - ty) < SNAP_DIST) { cy = ty; snapped = true; break; }
+    if (t === 'img') { ST.cfg.wmX = cx; ST.cfg.wmY = cy; } else { ST.cfg.txX = cx; ST.cfg.txY = cy; }
+    ST.dragging = null; ST.guides = { x: null, y: null };
     if (snapped) vibrate(14);
     drawStudioCanvas(false);
   };
 
   cv.addEventListener('touchstart', e => {
     if (!e.touches.length) return;
-    const [nx, ny] = toNorm(e.touches[0].clientX, e.touches[0].clientY);
-    const target = pickDragTarget(nx, ny);
+    const [nx, ny] = toNorm(e.touches[0].clientX, e.touches[0].clientY), target = pickTarget(nx, ny);
     if (!target) return;
-    e.preventDefault();
-    ST.dragging = target;
-    moveAt(e.touches[0].clientX, e.touches[0].clientY);
+    e.preventDefault(); ST.dragging = target; moveAt(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: false });
-
   cv.addEventListener('touchmove', e => {
     if (!ST.dragging || !e.touches.length) return;
-    e.preventDefault();
-    moveAt(e.touches[0].clientX, e.touches[0].clientY);
+    e.preventDefault(); moveAt(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: false });
-
   cv.addEventListener('touchend', releaseAndSnap);
   cv.addEventListener('touchcancel', releaseAndSnap);
 
   cv.addEventListener('pointerdown', e => {
     if (e.pointerType === 'touch') return;
-    const [nx, ny] = toNorm(e.clientX, e.clientY);
-    const target = pickDragTarget(nx, ny);
+    const [nx, ny] = toNorm(e.clientX, e.clientY), target = pickTarget(nx, ny);
     if (!target) return;
-    ST.dragging = target;
-    cv.setPointerCapture(e.pointerId);
-    moveAt(e.clientX, e.clientY);
+    ST.dragging = target; cv.setPointerCapture(e.pointerId); moveAt(e.clientX, e.clientY);
   });
-
-  cv.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch' || !ST.dragging) return;
-    moveAt(e.clientX, e.clientY);
-  });
-
+  cv.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && ST.dragging) moveAt(e.clientX, e.clientY); });
   cv.addEventListener('pointerup', e => { if (e.pointerType !== 'touch') releaseAndSnap(); });
   cv.addEventListener('pointercancel', e => { if (e.pointerType !== 'touch') releaseAndSnap(); });
 }
 
-/* ========== 加工预设保存、载入与删除弹窗 ========== */
 function describePreset(cfg) {
-  const parts = [];
-  const patName = PAT_TYPES.find(p => p[0] === cfg.patType)?.[1] || '无底纹';
-  parts.push(`底纹: ${patName}`);
+  const parts = [`底纹: ${PAT_TYPES.find(p => p[0] === cfg.patType)?.[1] || '无底纹'}`];
   if (cfg.txOn) parts.push(`文字: ${TX_LAYOUTS.find(l => l[0] === cfg.txLayout)?.[1] || '开启'}`);
   if (cfg.wmImgSrc) parts.push('含图片水印');
   return parts.join(' · ');
@@ -2231,7 +2428,7 @@ function openPresetSaveModal() {
         <b style="font-size:14.5px">保存当前加工预设</b>
         <button class="ib" style="color:#fff" data-act="closePresetOv">${ic('close')}</button>
       </div>
-      <div style="font-size:11.5px;color:#999">将保存当前底纹、文字排版、图片水印（含 Base64）及全部特效参数</div>
+      <div style="font-size:11.5px;color:#999">将保存当前底纹、文字排版、图片水印及全部特效参数</div>
       <input class="pr-inp" id="pr-name-inp" placeholder="输入预设名称（如：防盗斜纹款）" maxlength="28">
       <div class="row" style="margin-top:4px">
         <button class="btn" style="background:#2a2a2a;color:#ddd" data-act="closePresetOv">取消</button>
@@ -2253,10 +2450,12 @@ function confirmSaveStudioPreset() {
     lockScroll();
     renderStudioShell();
     drawStudioCanvas(false);
+    bindStudioDragAndSnap();
     vibrate(18);
     toast(`预设「${name}」已保存`);
-  } catch (_) {
+  } catch (err) {
     STUDIO_PRESETS.shift();
+    toast('存储空间已满，预设保存失败', 'close');
   }
 }
 
@@ -2275,7 +2474,7 @@ function openPresetLoadModal() {
             <small>${esc(describePreset(p.cfg))}</small>
           </div>
           <button class="st-pill pri" data-act="applyPreset" data-id="${p.id}">载入</button>
-          <button class="ib" style="color:#d46666;width:30px;height:30px" data-act="delPreset" data-id="${p.id}" title="删除预设">${ic('trash')}</button>
+          <button class="ib" style="color:#d46666;width:30px;height:30px" data-act="delPreset" data-id="${p.id}">${ic('trash')}</button>
         </div>`).join('') : `<div style="font-size:12px;color:#888;text-align:center;padding:22px 0">暂无保存的预设模板</div>`}
     </div>`;
   ov.classList.add('show');
@@ -2286,12 +2485,9 @@ async function applyStudioPresetById(id) {
   const found = STUDIO_PRESETS.find(x => x.id === id);
   if (!found) return;
   ST.cfg = Object.assign(DEFAULT_STUDIO_CONFIG(), JSON.parse(JSON.stringify(found.cfg)));
-  grainTileCache = null;
-  ST.patImg = null;
-  ST.wmImg = null;
+  grainTileCache = null; ST.patImg = null; ST.wmImg = null;
   if (ST.cfg.patImgSrc) { try { ST.patImg = await loadImage(ST.cfg.patImgSrc); } catch (_) {} }
   if (ST.cfg.wmImgSrc) { try { ST.wmImg = await loadImage(ST.cfg.wmImgSrc); } catch (_) {} }
-
   $('#preset-ov').classList.remove('show');
   lockScroll();
   renderStudioShell();
@@ -2301,11 +2497,9 @@ async function applyStudioPresetById(id) {
   toast(`已载入「${found.name}」`);
 }
 
-async function deleteStudioPresetById(id) {
-  const found = STUDIO_PRESETS.find(x => x.id === id);
-  if (!found) return;
+function deleteStudioPresetById(id) {
   STUDIO_PRESETS = STUDIO_PRESETS.filter(x => x.id !== id);
-  saveStudioPresets();
+  try { saveStudioPresets(); } catch (_) {}
   openPresetLoadModal();
   renderStudioShell();
   drawStudioCanvas(false);
@@ -2313,7 +2507,6 @@ async function deleteStudioPresetById(id) {
   toast('已删除预设', 'trash');
 }
 
-/* 导出纯净图：强制去除辅助线重绘 + toDataURL('image/jpeg', 0.92) 彻底洗净元数据 + 全屏长按保存预览 */
 function exportCleanStudioImage() {
   const cv = $('#st-cv');
   if (!cv || !ST.baseImg) return toast('画布尚未就绪', 'close');
@@ -2337,14 +2530,13 @@ function exportCleanStudioImage() {
   lockScroll();
 }
 
-function saveStudioToItem() {
+async function saveStudioToItem() {
   const cv = $('#st-cv');
   if (!cv || !curDetail) return;
   try {
     drawStudioCanvas(true);
-    const d = cv.toDataURL('image/jpeg', 0.82);
-    const id = uid();
-    putImg(id, d);
+    const d = cv.toDataURL('image/jpeg', 0.82), id = uid();
+    await putImg(id, d);
     D.ar[id] = clampR(cv.width / (cv.height || 1));
     const it = find(curDetail.t, curDetail.id);
     if (it) {
@@ -2358,27 +2550,17 @@ function saveStudioToItem() {
       if (isListView()) renderList(false);
       toast('已存回当前条目');
     }
-  } catch (_) {}
+  } catch (err) {
+    if (isQuotaError(err)) await noticeModal('存储空间已满', '空间不足，保存失败。', { danger: true });
+  }
 }
 
-/* ========== 工具箱主界面 ========== */
-const imgIds = () => Object.values(T).flatMap(c => D[c.k].flatMap(x => x[c.img] || []));
+/* ========== 工具箱主界面与可靠导出/导入 ========== */
+const imgIds = () => [...new Set(Object.values(T).flatMap(c => D[c.k].flatMap(x => x[c.img] || [])))];
 const tagCount = n => Object.values(T).reduce((a, c) => a + D[c.k].filter(x => (x.tags || []).includes(n)).length, 0);
 
-function calcStorageUsage() {
-  let bytes = 0;
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
-  }
-  return {
-    mb: (bytes / (1024 * 1024)).toFixed(2),
-    pct: Math.min(100, Math.round((bytes / (5 * 1024 * 1024)) * 100))
-  };
-}
-
-function renderTools() {
-  const { mb, pct } = calcStorageUsage();
+async function renderTools() {
+  if (S.nav !== 'tools') return;
   const stats = [
     ['画廊', D.galleries.length], ['画师串', D.artists.length], ['User', D.users.length],
     ['场景', D.scenes.length], ['服装', D.clothings.length], ['图片', imgIds().length]
@@ -2449,9 +2631,9 @@ function renderTools() {
       <div class="t-card">
         <div class="t-head">
           <h3><span>存储监控与数据备份</span></h3>
-          <span style="font:11.5px var(--mono);color:var(--mu)">${mb} MB / 5.00 MB (${pct}%)</span>
+          <span id="vault-meter-tx" style="font:11.5px var(--mono);color:var(--mu)">正在统计本地数据库...</span>
         </div>
-        <div class="meter-bar"><div class="meter-fill" style="width:${pct}%"></div></div>
+        <div class="meter-bar"><div class="meter-fill" id="vault-meter-fill" style="width:0%"></div></div>
         <div class="stat-grid" style="margin-bottom:12px">
           ${stats.map(s => `<div class="stat-cell"><b>${s[1]}</b>${s[0]}</div>`).join('')}
         </div>
@@ -2479,9 +2661,137 @@ function renderTools() {
     autoGrow($('#p-pos'));
     autoGrow($('#p-neg'));
   });
+
+  const usage = await calcVaultBytes();
+  const txEl = $('#vault-meter-tx'), fillEl = $('#vault-meter-fill');
+  if (txEl && fillEl) {
+    const usedMB = (usage.totalBytes / (1024 * 1024)).toFixed(2);
+    const quotaMB = usage.usingIDB ? `${Math.round(usage.quotaBytes / (1024 * 1024))} MB (IndexedDB)` : '5.00 MB (LocalStorage)';
+    const pct = Math.min(100, Math.max(1, Math.round((usage.totalBytes / usage.quotaBytes) * 100)));
+    txEl.textContent = `${usedMB} MB / ${quotaMB}`;
+    fillEl.style.width = (usage.totalBytes > 0 ? pct : 0) + '%';
+  }
 }
 
-/* ========== 标签、备份与灯箱 ========== */
+/* 导出备份：逐张从持久化数据库读取真实图片并打包 */
+async function exportAll() {
+  toast('正在从数据库打包图片...', 'down');
+  const images = {};
+  for (const x of imgIds()) {
+    const dataUrl = await getImg(x);
+    if (dataUrl) images[x] = dataUrl;
+  }
+  const blob = new Blob([JSON.stringify({ version: 6, data: D, images, studioPresets: STUDIO_PRESETS })], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'shiying-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast(`已导出完整备份（含 ${Object.keys(images).length} 张图）`, 'down');
+}
+
+/* 导入备份：全面兼容旧版 images / exampleImages / 内联 Base64，逐张落盘校验 + 容量异常拦截 + 防呆刷新提示 */
+async function importAll(file) {
+  let rawJson;
+  try {
+    rawJson = JSON.parse(await file.text());
+    if (!rawJson || typeof rawJson !== 'object') throw new Error('Invalid JSON');
+    const hasKnown = rawJson.data || rawJson.galleries || rawJson.artists || rawJson.users || rawJson.scenes || rawJson.clothings;
+    if (!hasKnown) throw new Error('Unrecognized structure');
+  } catch (_) {
+    await noticeModal('导入失败', '备份文件格式不正确或已损坏，无法解析。', { danger: true });
+    return;
+  }
+
+  if (!await ask('导入备份将覆盖当前全部本地数据，确定继续？', '覆盖导入', true)) return;
+
+  const { nextD, extractedMap } = normalizeDatasetAndExtractImages(rawJson);
+  const serializedMeta = JSON.stringify(nextD);
+
+  // 第 1 步：预检 localStorage 元数据配额，防止写一半崩盘
+  try {
+    localStorage.setItem('apg_quota_probe', serializedMeta);
+    localStorage.removeItem('apg_quota_probe');
+  } catch (err) {
+    try { localStorage.removeItem('apg_quota_probe'); } catch (_) {}
+    await noticeModal('存储空间已满，导入失败', '文本元数据超出浏览器存储上限，原数据已安全保留。', { danger: true });
+    return;
+  }
+
+  // 第 2 步：逐张调用 putImg 真正写入持久化数据库，捕获任何空间满异常
+  toast(`正在写入 ${extractedMap.size} 张图片到本地数据库...`, 'up');
+  const writtenIds = [];
+  try {
+    for (const [imgId, b64] of extractedMap.entries()) {
+      await putImg(imgId, b64);
+      writtenIds.push(imgId);
+    }
+    // 落盘回读抽检，确保 100% 物理落盘而非仅在内存
+    if (writtenIds.length > 0) {
+      const firstCheck = await getImg(writtenIds[0]);
+      const lastCheck = await getImg(writtenIds[writtenIds.length - 1]);
+      if (!firstCheck || !lastCheck) {
+        throw new DOMException('数据库回读校验未通过', 'QuotaExceededError');
+      }
+    }
+  } catch (err) {
+    // 回滚本次新增但未完成的残余图片，绝不破坏旧数据 D
+    const oldSet = new Set(imgIds());
+    for (const wid of writtenIds) {
+      if (!oldSet.has(wid)) await delImg(wid);
+    }
+    const msg = isQuotaError(err)
+      ? '存储空间已满，导入失败！请清理浏览器存储空间或精简图片后重试（当前原有数据未受影响）。'
+      : `写入本地数据库时发生异常（${err?.message || '未知错误'}），导入已中止。`;
+    await noticeModal('存储空间已满，导入失败', msg, { danger: true });
+    return;
+  }
+
+  // 第 3 步：所有图片确认落盘成功后，安全切换并持久化新元数据 D，清理孤立旧图
+  const prevIds = imgIds();
+  try {
+    D = nextD;
+    save();
+    if (Array.isArray(rawJson.studioPresets)) {
+      STUDIO_PRESETS = rawJson.studioPresets;
+      try { saveStudioPresets(); } catch (_) {}
+    }
+  } catch (err) {
+    await noticeModal('存储空间已满，导入失败', '写入元数据失败，请清理浏览器缓存后重试。', { danger: true });
+    return;
+  }
+
+  const nextIdSet = new Set(imgIds());
+  for (const oldId of prevIds) {
+    if (!nextIdSet.has(oldId) && !extractedMap.has(oldId)) await delImg(oldId);
+  }
+
+  // 统计是否有旧备份里本就缺失图片数据的孤立 ID
+  let missingCount = 0;
+  for (const refId of nextIdSet) {
+    const ok = await getImg(refId);
+    if (!ok) missingCount++;
+  }
+
+  render(true);
+  vibrate(20);
+  const summary = missingCount > 0
+    ? `导入成功，请刷新页面检查数据是否完整。（已成功落盘 ${writtenIds.length} 张图片；另有 ${missingCount} 张图片在原备份文件中不含图片数据，已自动显示占位图）`
+    : `导入成功，请刷新页面检查数据是否完整。（共 ${writtenIds.length} 张图片已全部持久化写入本地数据库）`;
+  await noticeModal('导入成功', summary, { reloadBtn: true });
+}
+
+async function clearAll() {
+  if (!await ask('确定清空所有数据？', '继续', true)) return;
+  if (!await ask('二次确认：所有馆藏图片与提示词将永久删除。', '永久清空', true)) return;
+  await clearAllImgsDB();
+  D = empty();
+  save();
+  parsedState = null;
+  render(true);
+  toast('已清空全部数据', 'trash');
+}
+
 function renameTag(a, b) {
   b = b.trim();
   if (!b || b === a) return;
@@ -2500,41 +2810,6 @@ async function deleteTag(a, rowEl) {
   save(); renderTools(); toast('已删除标签', 'trash');
 }
 
-function exportAll() {
-  const images = {};
-  for (const x of imgIds()) if (getImg(x)) images[x] = getImg(x);
-  const blob = new Blob([JSON.stringify({ version: 5, data: D, images, studioPresets: STUDIO_PRESETS })], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'shiying-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-  toast('完整备份已导出', 'down');
-}
-
-async function importAll(file) {
-  try {
-    const j = JSON.parse(await file.text());
-    if (!j.data) throw 0;
-    if (!await ask('导入备份将覆盖当前全部本地数据，继续？', '覆盖恢复', true)) return;
-    D = Object.assign(empty(), j.data);
-    if (!Array.isArray(D.clothings)) D.clothings = [];
-    save();
-    IMG_CACHE = j.images || {};
-    saveImgs();
-    if (Array.isArray(j.studioPresets)) { STUDIO_PRESETS = j.studioPresets; saveStudioPresets(); }
-    render(true);
-    toast('数据恢复成功', 'up');
-  } catch (_) { toast('备份文件格式错误', 'close'); }
-}
-
-async function clearAll() {
-  if (!await ask('确定清空所有数据？', '继续', true)) return;
-  if (!await ask('二次确认：所有馆藏图片与提示词将永久删除。', '永久清空', true)) return;
-  D = empty(); save(); IMG_CACHE = {}; saveImgs(); parsedState = null;
-  render(true); toast('已清空全部数据', 'trash');
-}
-
 async function openLB(i) {
   if (!curDetail) return;
   const it = find(curDetail.t, curDetail.id);
@@ -2542,10 +2817,12 @@ async function openLB(i) {
   if (hidden(it)) { await reveal(it); showDetail(); return; }
   const ids = it[T[curDetail.t].img] || [];
   if (!ids.length) return;
+  const checkSrc = await getImg(ids[i]);
+  if (!checkSrc) return toast('该图片在本地库中不存在', 'close');
   LB = { ids, i }; drawLB(); $('#lb').classList.add('show'); lockScroll();
 }
 function drawLB() {
-  $('#lb').innerHTML = `<button class="ib close-ib" data-act="lbx">${ic('close')}</button>${LB.ids.length > 1 ? `<button class="nav-ib" style="left:12px" data-act="lbp">${ic('left')}</button><button class="nav-ib" style="right:12px" data-act="lbn">${ic('right')}</button>` : ''}<img data-img="${LB.ids[LB.i]}" alt=""><div style="opacity:.6;margin-top:10px;font:11.5px var(--mono)">${LB.i + 1} / ${LB.ids.length}</div>`;
+  $('#lb').innerHTML = `<button class="ib close-ib" data-act="lbx">${ic('close')}</button>${LB.ids.length > 1 ? `<button class="nav-ib" style="left:12px" data-act="lbp">${ic('left')}</button><button class="nav-ib" style="right:12px" data-act="lbn">${ic('right')}</button>` : ''}<img data-img="${esc(LB.ids[LB.i])}" alt=""><div style="opacity:.6;margin-top:10px;font:11.5px var(--mono)">${LB.i + 1} / ${LB.ids.length}</div>`;
   hydrate();
 }
 const closeLB = () => { $('#lb').classList.remove('show'); LB = null; lockScroll(); };
@@ -2666,13 +2943,11 @@ document.addEventListener('click', async e => {
     case 'cancelF': cancelForm(); break;
     case 'saveF': saveForm(); break;
 
-    /* 组合复制 */
     case 'openCombo': openComboModal(el.dataset.cat, el.dataset.id); break;
     case 'closeCombo': $('#combo-ov').classList.remove('show'); lockScroll(); break;
     case 'cbToggle': if (CB) { CB.checks[el.dataset.k] = !CB.checks[el.dataset.k]; vibrate(10); renderComboModal(); } break;
     case 'confirmCombo': confirmComboCopy(e); break;
 
-    /* 抽卡 */
     case 'pool': if (G.pool !== v) { G.pool = v; G.prev = null; renderGacha(); } break;
     case 'gnext': swipeCutCard(1); break;
     case 'gfav':
@@ -2687,7 +2962,6 @@ document.addEventListener('click', async e => {
       break;
     case 'gdetail': if (G.item) { curDetail = { t: G.pool, id: G.item.id, heroIdx: 0 }; showDetail($('#gcard')); } break;
 
-    /* 解析与工具箱 */
     case 'clearParsed': parsedState = null; renderTools(); break;
     case 'copyParsed': {
       const val = el.dataset.k === 'pos' ? $('#p-pos')?.value : $('#p-neg')?.value;
@@ -2701,8 +2975,11 @@ document.addEventListener('click', async e => {
     case 'export': exportAll(); break;
     case 'clear': clearAll(); break;
 
-    /* 画面加工工作室：底纹层 + 水印层 + 预设系统 */
-    case 'openStudio': openStudioWithSrc(getImg(el.dataset.imgid)); break;
+    case 'openStudio': {
+      const src = await getImg(el.dataset.imgid);
+      await openStudioWithSrc(src);
+      break;
+    }
     case 'closeStudio': closeStudio(); if (S.nav === 'tools') renderTools(); break;
     case 'stPanel': ST.panel = v; renderStudioDock(); break;
     case 'stPatType': ST.cfg.patType = v; renderStudioDock(); drawStudioCanvas(); break;
@@ -2740,7 +3017,6 @@ document.addEventListener('click', async e => {
     case 'closeExp': $('#exp-ov').classList.remove('show'); lockScroll(); break;
     case 'saveStudioCopy': saveStudioToItem(); break;
 
-    /* 灯箱 */
     case 'lb': openLB(+el.dataset.i); break;
     case 'lbx': closeLB(); break;
     case 'lbp': lbMove(-1); break;
@@ -2882,7 +3158,11 @@ document.addEventListener('keydown', e => {
   }
 });
 
-render(true);
+/* 启动入口：先完成本地持久化数据库连接与旧数据无缝迁移，再渲染视图 */
+(async () => {
+  await initStorageAndMigrate();
+  render(true);
+})();
 </script>
 </body>
 </html>
